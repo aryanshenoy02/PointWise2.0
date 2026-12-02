@@ -1,0 +1,338 @@
+/* PointFlow Content Script Styles */
+
+:root {
+  --pointflow-primary: #4285F4;
+  --pointflow-success: #34A853;
+  --pointflow-warning: #FBBC04;
+  --pointflow-danger: #EA4335;
+}
+
+/* ==========================================================================
+   1. Target Element Highlight
+   ========================================================================== */
+
+.pointflow-highlight {
+  position: relative;
+  outline: 3px solid var(--pointflow-primary, #4285F4);
+  outline-offset: 3px;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 4px rgba(66, 133, 244, 0.18),
+    0 0 20px rgba(66, 133, 244, 0.35);
+  z-index: 999998;
+  transition:
+    outline-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    outline-offset 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pointflow-highlight::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 10px;
+  border: 2px solid var(--pointflow-primary, #4285F4);
+  pointer-events: none;
+  box-sizing: border-box;
+  animation: pointflow-pulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.pointflow-highlight--success {
+  outline-color: var(--pointflow-success, #34A853);
+  box-shadow:
+    0 0 0 4px rgba(52, 168, 83, 0.18),
+    0 0 20px rgba(52, 168, 83, 0.35);
+}
+
+.pointflow-highlight--success::after {
+  border-color: var(--pointflow-success, #34A853);
+}
+
+.pointflow-highlight--warning {
+  outline-color: var(--pointflow-warning, #FBBC04);
+  box-shadow:
+    0 0 0 4px rgba(251, 188, 4, 0.2),
+    0 0 20px rgba(251, 188, 4, 0.35);
+}
+
+.pointflow-highlight--warning::after {
+  border-color: var(--pointflow-warning, #FBBC04);
+}
+
+.pointflow-highlight--danger {
+  outline-color: var(--pointflow-danger, #EA4335);
+  box-shadow:
+    0 0 0 4px rgba(234, 67, 53, 0.18),
+    0 0 20px rgba(234, 67, 53, 0.35);
+}
+
+.pointflow-highlight--danger::after {
+  border-color: var(--pointflow-danger, #EA4335);
+}
+
+@keyframes pointflow-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   2. Guidance Tooltip
+   ========================================================================== */
+
+.pointflow-tooltip {
+  position: fixed;
+  z-index: 999999;
+  box-sizing: border-box;
+  max-width: 320px;
+  padding: 12px 18px;
+  background-color: #ffffff;
+  color: #202124;
+  border-radius: 12px;
+  border: 1px solid rgba(60, 64, 67, 0.08);
+  border-left: 4px solid var(--pointflow-primary, #4285F4);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.14),
+    0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  animation: pointflow-slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pointflow-tooltip * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.pointflow-tooltip-action {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pointflow-primary, #4285F4);
+  letter-spacing: -0.01em;
+}
+
+.pointflow-tooltip-reason {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #5f6368;
+  line-height: 1.45;
+}
+
+.pointflow-tooltip--success {
+  border-left-color: var(--pointflow-success, #34A853);
+}
+
+.pointflow-tooltip--success .pointflow-tooltip-action {
+  color: var(--pointflow-success, #34A853);
+}
+
+.pointflow-tooltip--warning {
+  border-left-color: var(--pointflow-warning, #FBBC04);
+}
+
+.pointflow-tooltip--warning .pointflow-tooltip-action {
+  color: #b06000;
+}
+
+.pointflow-tooltip--danger {
+  border-left-color: var(--pointflow-danger, #EA4335);
+}
+
+.pointflow-tooltip--danger .pointflow-tooltip-action {
+  color: var(--pointflow-danger, #EA4335);
+}
+
+@keyframes pointflow-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   3. Animated Pointer
+   ========================================================================== */
+
+.pointflow-pointer {
+  position: fixed;
+  z-index: 1000000;
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.24));
+  transition:
+    top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+  animation: pointflow-bounce 1.2s ease-in-out infinite;
+  will-change: transform, top, left;
+}
+
+@keyframes pointflow-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+
+/* ==========================================================================
+   4. Screen Overlay
+   ========================================================================== */
+
+.pointflow-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999997;
+  background-color: rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+  animation: pointflow-fade-in 0.25s ease-out forwards;
+}
+
+@keyframes pointflow-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   5. Choices Card & Items
+   ========================================================================== */
+
+.pointflow-choices {
+  position: fixed;
+  z-index: 999999;
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  max-width: 400px;
+  padding: 20px;
+  background-color: #ffffff;
+  color: #202124;
+  border-radius: 16px;
+  border: 1px solid rgba(60, 64, 67, 0.08);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Google Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: pointflow-slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pointflow-choices * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.pointflow-choices-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #202124;
+  line-height: 1.35;
+}
+
+.pointflow-choice-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  background-color: #f8f9fa;
+  color: #202124;
+  border: 1px solid #e8eaed;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pointflow-choice-item:hover {
+  background-color: #f0f6ff;
+  border-color: var(--pointflow-primary, #4285F4);
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.14);
+  transform: translateY(-2px);
+}
+
+.pointflow-choice-item:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.12);
+}
+
+.pointflow-choice-item:focus-visible {
+  outline: 2px solid var(--pointflow-primary, #4285F4);
+  outline-offset: 2px;
+}
+
+.pointflow-choice-item-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.pointflow-choice-item:hover .pointflow-choice-item-title {
+  color: var(--pointflow-primary, #4285F4);
+}
+
+.pointflow-choice-item-description {
+  margin: 0;
+  font-size: 12px;
+  color: #5f6368;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pointflow-highlight::after,
+  .pointflow-tooltip,
+  .pointflow-pointer,
+  .pointflow-overlay,
+  .pointflow-choices {
+    animation: none;
+  }
+
+  .pointflow-highlight,
+  .pointflow-pointer,
+  .pointflow-choice-item {
+    transition: none;
+  }
+}
